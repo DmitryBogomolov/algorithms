@@ -1,17 +1,15 @@
 package sorting
 
-import "sort"
-
-func insertionCore(target sort.Interface, lo int, hi int) {
+func insertionCore[T any](target []T, lo int, hi int, isOrd IsOrdFunc[T]) {
 	for i := lo; i <= hi; i++ {
-		for j := i; j > 0 && target.Less(j, j-1); j-- {
-			target.Swap(j, j-1)
+		for j := i; j > 0 && isOrd(target[j], target[j-1]); j-- {
+			swap(target, j, j-1)
 		}
 	}
 }
 
 // Insertion sorts using *Insertion sort* algorithm.
 // https://algs4.cs.princeton.edu/21elementary/
-func Insertion(target sort.Interface) {
-	insertionCore(target, 0, target.Len()-1)
+func Insertion[T any](target []T, isOrd IsOrdFunc[T]) {
+	insertionCore(target, 0, len(target)-1, isOrd)
 }
