@@ -2,22 +2,21 @@ package sorting
 
 import (
 	"math/rand"
-	"sort"
 )
 
 // QuickToInsertionCutoff defines threshold when quick sort is switched to insertion sort.
 const QuickToInsertionCutoff = 11
 
-func partition(target sort.Interface, lo int, hi int) (int, int) {
+func partition[T any](target []T, lo int, hi int, isOrd IsOrdFunc[T]) (int, int) {
 	lt := lo
 	gt := hi
 	for i := lo + 1; i <= gt; {
-		if target.Less(i, lt) {
-			target.Swap(lt, i)
+		if isOrd(target[i], target[lt]) {
+			swap(target, lt, i)
 			lt++
 			i++
-		} else if target.Less(lt, i) {
-			target.Swap(i, gt)
+		} else if isOrd(target[lt], target[i]) {
+			swap(target, i, gt)
 			gt--
 		} else {
 			i++
@@ -26,19 +25,19 @@ func partition(target sort.Interface, lo int, hi int) (int, int) {
 	return lt, gt
 }
 
-func quickCore(target sort.Interface, lo int, hi int) {
+func quickCore[T any](target []T, lo int, hi int, isOrd IsOrdFunc[T]) {
 	if hi-lo <= QuickToInsertionCutoff {
-		insertionCore(target, lo, hi)
+		insertionCore(target, lo, hi, isOrd)
 		return
 	}
-	lt, gt := partition(target, lo, hi)
-	quickCore(target, lo, lt-1)
-	quickCore(target, gt+1, hi)
+	lt, gt := partition(target, lo, hi, isOrd)
+	quickCore(target, lo, lt-1, isOrd)
+	quickCore(target, gt+1, hi, isOrd)
 }
 
 // Quick sorts using *Quick sort* algorithm.
 // https://algs4.cs.princeton.edu/23quicksort/
-func Quick(target sort.Interface) {
-	rand.Shuffle(target.Len(), target.Swap)
-	quickCore(target, 0, target.Len()-1)
+func Quick[T any](target []T, isOrd IsOrdFunc[T]) {
+	rand.Shuffle(len(target), func(i, j int) { swap(target, i, j) })
+	quickCore(target, 0, len(target)-1, isOrd)
 }
