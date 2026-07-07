@@ -5,7 +5,7 @@ import (
 )
 
 // QuickToInsertionCutoff defines threshold when quick sort is switched to insertion sort.
-const QuickToInsertionCutoff = 11
+const QuickToInsertionCutoff = 7
 
 func partition[T any](target []T, lo int, hi int, isOrd IsOrdFunc[T]) (int, int) {
 	lt := lo

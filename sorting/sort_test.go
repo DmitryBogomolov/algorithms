@@ -22,6 +22,7 @@ var items = []sortDesc{
 	{"Shell", Shell[[]any, any]},
 	{"Quick", Quick[[]any, any]},
 	{"Heap", Heap[[]any, any]},
+	{"Merge", Merge[[]any, any]},
 }
 
 func init() {
