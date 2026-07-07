@@ -1,31 +1,29 @@
 package sorting
 
-import "sort"
-
-func heapSink(target sort.Interface, pos int, len int) {
+func heapSink[T any](target []T, pos int, len int, isOrd IsOrdFunc[T]) {
 	for k := pos; 2*k <= len; {
 		p := 2 * k
-		if p < len && target.Less(p-1, p) {
+		if p < len && isOrd(target[p-1], target[p]) {
 			p++
 		}
-		if !target.Less(k-1, p-1) {
+		if !isOrd(target[k-1], target[p-1]) {
 			break
 		}
-		target.Swap(k-1, p-1)
+		swap(target, k-1, p-1)
 		k = p
 	}
 }
 
 // Heap sorts using *Heap sort* algorithm.
 // https://algs4.cs.princeton.edu/24pq/
-func Heap(target sort.Interface) {
-	len := target.Len()
-	for k := len / 2; k >= 1; k-- {
-		heapSink(target, k, len)
+func Heap[C ~[]T, T any](target C, isOrd IsOrdFunc[T]) {
+	length := len(target)
+	for k := length / 2; k >= 1; k-- {
+		heapSink(target, k, length, isOrd)
 	}
-	for len > 1 {
-		target.Swap(0, len-1)
-		len--
-		heapSink(target, 1, len)
+	for length > 1 {
+		swap(target, 0, length-1)
+		length--
+		heapSink(target, 1, length, isOrd)
 	}
 }
