@@ -37,7 +37,7 @@ func quickCore[T any](target []T, lo int, hi int, isOrd IsOrdFunc[T]) {
 
 // Quick sorts using *Quick sort* algorithm.
 // https://algs4.cs.princeton.edu/23quicksort/
-func Quick[T any](target []T, isOrd IsOrdFunc[T]) {
+func Quick[C ~[]T, T any](target C, isOrd IsOrdFunc[T]) {
 	rand.Shuffle(len(target), func(i, j int) { swap(target, i, j) })
 	quickCore(target, 0, len(target)-1, isOrd)
 }

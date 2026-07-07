@@ -2,7 +2,7 @@ package sorting
 
 // Shell sorts using *Shell sort* algorithm.
 // https://algs4.cs.princeton.edu/21elementary/
-func Shell[T any](target []T, isOrd IsOrdFunc[T]) {
+func Shell[C ~[]T, T any](target C, isOrd IsOrdFunc[T]) {
 	length := len(target)
 	h := 1
 	for h < length/3 {

@@ -16,7 +16,7 @@ func heapSink[T any](target []T, pos int, len int, isOrd IsOrdFunc[T]) {
 
 // Heap sorts using *Heap sort* algorithm.
 // https://algs4.cs.princeton.edu/24pq/
-func Heap[T any](target []T, isOrd IsOrdFunc[T]) {
+func Heap[C ~[]T, T any](target C, isOrd IsOrdFunc[T]) {
 	length := len(target)
 	for k := length / 2; k >= 1; k-- {
 		heapSink(target, k, length, isOrd)

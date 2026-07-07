@@ -2,14 +2,14 @@ package sorting_test
 
 import (
 	"math/rand"
-	"sort"
+	"slices"
 	"testing"
 
 	. "github.com/DmitryBogomolov/algorithms/sorting"
 	"github.com/stretchr/testify/assert"
 )
 
-type sortFunc = func(sort.Interface)
+type sortFunc = func([]any, IsOrdFunc[any])
 type sortDesc struct {
 	name string
 	f    sortFunc
@@ -18,10 +18,10 @@ type sortDesc struct {
 var sampleData []int
 
 var items = []sortDesc{
-	{"Insertion", Insertion},
-	{"Shell", Shell},
-	{"Quick", Quick},
-	{"Heap", Heap},
+	{"Insertion", Insertion[[]any, any]},
+	{"Shell", Shell[[]any, any]},
+	{"Quick", Quick[[]any, any]},
+	{"Heap", Heap[[]any, any]},
 }
 
 func init() {
@@ -31,18 +31,24 @@ func init() {
 	}
 }
 
-func getData() sort.IntSlice {
-	data := make([]int, len(sampleData))
-	copy(data, sampleData)
-	return sort.IntSlice(data)
+func getData() []any {
+	data := make([]any, len(sampleData))
+	for i := range sampleData {
+		data[i] = sampleData[i]
+	}
+	return data
 }
+
+func less(lhs, rhs any) bool { return lhs.(int) < rhs.(int) }
 
 func TestMethods(t *testing.T) {
 	for _, item := range items {
 		t.Run(item.name, func(t *testing.T) {
 			target := getData()
-			item.f(target)
-			assert.True(t, sort.IsSorted(target))
+			item.f(target, less)
+			assert.True(t, slices.IsSortedFunc(target, func(lhs, rhs any) int {
+				return lhs.(int) - rhs.(int)
+			}))
 		})
 	}
 }
@@ -54,7 +60,7 @@ func BenchmarkMethods(b *testing.B) {
 				b.StopTimer()
 				target := getData()
 				b.StartTimer()
-				item.f(target)
+				item.f(target, less)
 			}
 		})
 	}
