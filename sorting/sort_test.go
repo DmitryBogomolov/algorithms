@@ -26,7 +26,7 @@ var items = []sortDesc{
 }
 
 func init() {
-	sampleData = make([]int, 200)
+	sampleData = make([]int, 10000)
 	for i := 0; i < len(sampleData); i++ {
 		sampleData[i] = rand.Intn(100)
 	}
